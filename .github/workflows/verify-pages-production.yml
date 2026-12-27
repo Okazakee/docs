@@ -1,0 +1,87 @@
+name: Production build verification (no deploy)
+
+on:
+  push:
+    branches:
+      - verify/pages-production-b842407
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Assert tested PR revision
+        run: |
+          test "$(git rev-parse HEAD^)" = b8424071dc9bf072c8beb988bc842122d782e38f
+
+      - name: Checkout client
+        uses: actions/checkout@v4
+        with:
+          repository: open-mt2/client
+          path: client
+
+      - name: Install Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Record environment
+        run: |
+          cat /etc/os-release
+          node --version
+          npm --version
+          doxygen --version
+          git -C client rev-parse HEAD
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build site
+        run: npm run build
+
+      - name: Generate C++ API
+        run: bash tools/build-api.sh
+        env:
+          CLIENT_DIR: ${{ github.workspace }}/client
+
+      - name: Verify C++ API output and production paths
+        run: |
+          test -s build/index.html
+          test -s build/client/api/index.html
+          test -s build/client/api/index.htm
+          cmp build/client/api/index.htm build/client/api/index.html
+          test -s build/client/api/jquery.js
+          test -s build/client/api/docusaurus.css
+          grep -q 'dx-header' build/client/api/index.html
+          test -s build/fonts/fonts.css
+          test -s build/fonts/geist-latin-normal.woff2
+          test -s build/fonts/source-serif-latin-normal.woff2
+          test -s build/fonts/jetbrains-mono-latin-normal.woff2
+          test -s build/img/hero-gate.webp
+          test -s build/img/og-image.jpg
+          test -s build/install/docker-compose.yml
+          grep -q 'https://open-mt2.github.io/docs/' build/index.html
+          grep -q '/docs/fonts/fonts.css' build/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          for route in ['guide/intro', 'guide/roadmap', 'client', 'client/building', 'blog']:
+              p = Path('build') / route
+              assert p.joinpath('index.html').is_file() or p.with_suffix('.html').is_file(), route
+          print('Production route, asset and generated API checks passed.')
+          PY
+      - name: Summary
+        run: echo "Build and API verification passed without publishing to GitHub Pages."
