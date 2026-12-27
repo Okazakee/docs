@@ -346,9 +346,28 @@ a:hover {
    Doxygen surfaces
    -------------------------------------------------------------------------- */
 
-/* The injected header replaces Doxygen's title area. */
+/* The injected header replaces Doxygen's title area; only the search box
+   stays, right-aligned above the article. */
 #titlearea {
-  display: none !important;
+  display: block;
+  width: auto;
+  padding: 24px 32px 0;
+  background: transparent;
+  border: 0;
+}
+
+#titlearea table {
+  width: 100%;
+}
+
+#projectlogo,
+#projectalign {
+  display: none;
+}
+
+#titlearea td {
+  border: 0;
+  padding: 0;
 }
 
 #top {
@@ -446,29 +465,36 @@ pre.fragment code {
   font-size: 14px;
 }
 
-table.doxtable {
+table.doxtable,
+#doc-content table.markdownTable {
   border-collapse: collapse;
   width: 100%;
   margin: 16px 0 24px;
   font: 400 13px / 1.55 "Geist", sans-serif;
+  table-layout: auto;
 }
 
 table.doxtable th,
-table.doxtable td {
+table.doxtable td,
+#doc-content table.markdownTable th,
+#doc-content table.markdownTable td {
   border: 1px solid #493537;
   padding: 10px 12px;
   text-align: left;
   vertical-align: top;
 }
 
-table.doxtable th {
+table.doxtable th,
+#doc-content table.markdownTable th {
   background: #1c1718;
   color: #f5ede4;
   font-weight: 600;
 }
 
-table.doxtable td {
+table.doxtable td,
+#doc-content table.markdownTable td {
   color: #c1aca8;
+  overflow-wrap: anywhere;
 }
 
 table.doxtable tr:nth-child(even) {
