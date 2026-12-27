@@ -38,6 +38,10 @@ html,
 html.dark-mode {
   color-scheme: dark;
 
+  /* Sidebar width of the Doxygen Awesome sidebar-only layout, matched to the
+     documentation sidebar of the Docusaurus theme. */
+  --side-nav-fixed-width: 240px;
+
   --primary-color: #ff6b6b;
   --primary-dark-color: #ff5252;
   --primary-light-color: #ff9191;
@@ -247,6 +251,28 @@ a:hover {
   border-radius: 4px;
 }
 
+.dx-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid #493537;
+  border-radius: 4px;
+  padding: 10px 14px;
+  min-height: 44px;
+  color: #f5ede4;
+  font: 600 14px / 1.2 "Geist", sans-serif;
+}
+
+.dx-menu-btn svg {
+  display: none;
+}
+
+.dx-github-mobile {
+  display: none;
+}
+
 .dx-github {
   display: inline-flex;
   align-items: center;
@@ -324,8 +350,54 @@ a:hover {
     gap: 12px;
   }
 
+  .dx-menu-btn {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .dx-menu-btn svg {
+    display: block;
+  }
+
+  .dx-github {
+    display: none;
+  }
+
+  .dx-github-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #493537;
+    border-radius: 4px;
+    color: #f5ede4 !important;
+    font-weight: 600;
+  }
+
   .dx-nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px 20px;
+    background: #1c1718;
+    border-bottom: 1px solid #493537;
+  }
+
+  .dx-nav[data-open="true"] {
+    display: flex;
+  }
+
+  .dx-menu {
+    position: static;
+    border: 0;
+    padding: 8px 0 0 12px;
   }
 
   .dx-footer {
@@ -522,16 +594,6 @@ blockquote {
 
 #nav-tree a:hover {
   color: #f5ede4;
-}
-
-/* Hide the redundant project row at the top of the Doxygen tree. */
-#nav-tree-contents > ul > li:first-child > .item {
-  display: none;
-}
-
-#nav-tree-contents > ul > li:first-child > .children_ul > li > .item > a > .arrow,
-#nav-tree-contents > ul > li:first-child > .children_ul > li > .item > .arrow {
-  padding-left: 0 !important;
 }
 
 #MSearchBox {

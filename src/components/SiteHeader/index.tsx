@@ -4,7 +4,7 @@ import {useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {
   GITHUB_URL,
-  HEADER_PROJECT_ITEMS,
+  PROJECT_ITEMS,
   isExternal,
 } from '@site/src/config/navigation';
 
@@ -42,17 +42,32 @@ export default function SiteHeader(): ReactNode {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!open) {
-      return undefined;
-    }
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
+      if (event.key !== 'Escape') {
+        return;
+      }
+      setOpen(false);
+      if (detailsRef.current) {
+        detailsRef.current.open = false;
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const details = detailsRef.current;
+      if (
+        details?.open &&
+        event.target instanceof Node &&
+        !details.contains(event.target)
+      ) {
+        details.open = false;
       }
     };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, []);
 
   return (
     <header className="site-header navbar">
@@ -101,7 +116,7 @@ export default function SiteHeader(): ReactNode {
                 </svg>
               </summary>
               <div className="menu">
-                {HEADER_PROJECT_ITEMS.map((item) => (
+                {PROJECT_ITEMS.map((item) => (
                   <NavLink key={item.to} label={item.label} to={item.to} />
                 ))}
               </div>

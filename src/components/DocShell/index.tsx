@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import {useLocation} from '@docusaurus/router';
-import DocNav from '@site/src/components/DocNav';
+import DocNav, {type DocSidebarGroup} from '@site/src/components/DocNav';
 
 type DocShellState = {
   navOpen: boolean;
@@ -26,11 +26,13 @@ export function useDocShell(): DocShellState {
 function Controls({
   navOpen,
   tocOpen,
+  tocLabel,
   onToggleNav,
   onToggleToc,
 }: {
   navOpen: boolean;
   tocOpen: boolean;
+  tocLabel: string;
   onToggleNav: () => void;
   onToggleToc: () => void;
 }): ReactNode {
@@ -61,7 +63,7 @@ function Controls({
         aria-expanded={tocOpen}
         aria-controls="docs-toc"
         onClick={onToggleToc}>
-        <span>On this page</span>
+        <span>{tocLabel}</span>
         <svg
           width="14"
           height="14"
@@ -83,7 +85,17 @@ function Controls({
  * collapsible contents disclosure, one column on mobile with collapsible
  * documentation navigation and contents.
  */
-export default function DocShell({children}: {children: ReactNode}): ReactNode {
+export default function DocShell({
+  children,
+  sidebar = null,
+  tocLabel = 'On this page',
+}: {
+  children: ReactNode;
+  /** Generated sidebar of the current documentation instance, when in docs. */
+  sidebar?: DocSidebarGroup | null;
+  /** Label of the mobile contents disclosure. */
+  tocLabel?: string;
+}): ReactNode {
   const [navOpen, setNavOpen] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
   const location = useLocation();
@@ -119,11 +131,12 @@ export default function DocShell({children}: {children: ReactNode}): ReactNode {
           <Controls
             navOpen={navOpen}
             tocOpen={tocOpen}
+            tocLabel={tocLabel}
             onToggleNav={() => setNavOpen((v) => !v)}
             onToggleToc={() => setTocOpen((v) => !v)}
           />
           <aside id="docs-nav" className="docsidebar">
-            <DocNav />
+            <DocNav sidebar={sidebar} />
           </aside>
           {children}
         </div>

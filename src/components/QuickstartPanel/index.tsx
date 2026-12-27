@@ -25,21 +25,39 @@ export default function QuickstartPanel(): ReactNode {
     windows: null,
   });
 
+  const selectPlatform = (platform: Platform) => {
+    setSelected(platform);
+    tabRefs.current[platform]?.focus();
+  };
+
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
-      return;
-    }
-    event.preventDefault();
     const index = PLATFORMS.findIndex((platform) => platform.id === selected);
-    const delta = event.key === 'ArrowRight' ? 1 : -1;
-    const next = PLATFORMS[(index + delta + PLATFORMS.length) % PLATFORMS.length];
-    setSelected(next.id);
-    tabRefs.current[next.id]?.focus();
+    switch (event.key) {
+      case 'ArrowLeft':
+        event.preventDefault();
+        selectPlatform(PLATFORMS[(index - 1 + PLATFORMS.length) % PLATFORMS.length].id);
+        break;
+      case 'ArrowRight':
+        event.preventDefault();
+        selectPlatform(PLATFORMS[(index + 1) % PLATFORMS.length].id);
+        break;
+      case 'Home':
+        event.preventDefault();
+        selectPlatform(PLATFORMS[0].id);
+        break;
+      case 'End':
+        event.preventDefault();
+        selectPlatform(PLATFORMS[PLATFORMS.length - 1].id);
+        break;
+      default:
+        break;
+    }
   };
 
   return (
     <section className="terminal" aria-label="Docker quickstart">
-      <div className="terminal-tabs" role="tablist" aria-label="Platform">
+      <div className="terminal-tabs">
+        <div className="terminal-tablist" role="tablist" aria-label="Platform">
         {PLATFORMS.map((platform) => {
           const active = platform.id === selected;
           return (
@@ -61,6 +79,7 @@ export default function QuickstartPanel(): ReactNode {
             </button>
           );
         })}
+        </div>
         <span className="terminal-label">Docker setup</span>
       </div>
       <div
@@ -68,6 +87,7 @@ export default function QuickstartPanel(): ReactNode {
         role="tabpanel"
         id="quickstart-panel-linux"
         aria-labelledby="quickstart-tab-linux"
+        tabIndex={0}
         hidden={selected !== 'linux'}>
         <pre>
           <code>{'curl -o docker-compose.yml '}
@@ -81,6 +101,7 @@ export default function QuickstartPanel(): ReactNode {
         role="tabpanel"
         id="quickstart-panel-windows"
         aria-labelledby="quickstart-tab-windows"
+        tabIndex={0}
         hidden={selected !== 'windows'}>
         <pre>
           <code>{'winget install -e --id Docker.DockerDesktop\nInvoke-WebRequest -UseBasicParsing -Uri '}

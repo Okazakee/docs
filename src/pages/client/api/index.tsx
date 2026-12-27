@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import DocNav from '@site/src/components/DocNav';
 
@@ -20,7 +21,7 @@ export default function ClientApiPlaceholder(): ReactNode {
           </aside>
           <main className="docmain">
             <div className="crumb">
-              <a href="/">Home</a>
+              <Link to="/">Home</Link>
               <span aria-hidden="true">/</span>
               <span>C++ API</span>
             </div>

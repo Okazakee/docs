@@ -167,7 +167,7 @@ const config: Config = {
       disableSwitch: true,
       respectPrefersColorScheme: false,
     },
-    image: "img/hero-gate.webp",
+    image: "img/og-image.jpg",
     metadata: [
       {
         name: "keywords",
@@ -175,53 +175,11 @@ const config: Config = {
           "OpenMT2, Metin2, open source, game client, game engine, Neoeter, documentation",
       },
     ],
+    // The header and footer are swizzled (src/theme/Navbar, src/theme/Footer)
+    // and read their links from src/config/navigation.ts.
     navbar: {
       title: "OpenMT2",
-      logo: {
-        alt: "OpenMT2 logo",
-        src: "img/favicon.svg",
-      },
-      items: [
-        {
-          type: "docSidebar",
-          sidebarId: "docsSidebar",
-          position: "left",
-          label: "Docs",
-        },
-        {
-          type: "dropdown",
-          label: "Projects",
-          position: "left",
-          className: "navbar-projects",
-          items: [
-            {
-              label: "Client",
-              to: "/client/",
-            },
-            {
-              label: "Server",
-              to: "/server/",
-            },
-            {
-              label: "Neoeter",
-              to: "/neoeter/",
-            },
-            {
-              label: "Neoeter Python",
-              to: "/neoeter-python/",
-            },
-            {
-              label: "Other Projects",
-              to: "/other-projects/",
-            },
-          ],
-        },
-        {
-          href: "https://github.com/open-mt2",
-          label: "GitHub",
-          position: "right",
-        },
-      ],
+      hideOnScroll: false,
     },
     prism: {
       theme: openmt2CodeTheme,

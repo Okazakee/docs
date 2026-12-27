@@ -178,6 +178,7 @@ const PROJECTS: Project[] = [
     title: 'SpeedTree BKR',
     description: 'SpeedTree Geometry Baker.',
     icon: <TreeIcon />,
+    repo: 'speedtreebkr',
     action: (
       <a
         className="textlink"
@@ -264,8 +265,8 @@ export default function Home(): ReactNode {
                 the manual setup.
               </p>
               <div className="home-quick-link">
-                <Link className="textlink" to="/client/building">
-                  Manual setup
+                <Link className="textlink" to="/client/building#manual-installation">
+                  Manual installation
                   <ArrowIcon />
                 </Link>
               </div>
