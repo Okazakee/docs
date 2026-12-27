@@ -57,6 +57,29 @@ The dev server (`npm start`) does not serve the post-build API.
 npm run serve
 ```
 
+## Theme
+
+The site uses a single dark theme (charcoal ground, crimson accent, Source
+Serif 4 headings, Geist body text, self-hosted in `static/fonts/`). Tokens and
+shared styles live in `src/css/custom.css`.
+
+| Path | Purpose |
+| --- | --- |
+| `src/theme/Navbar`, `Footer` | Shared header (mobile menu, Projects dropdown) and footer |
+| `src/theme/DocRoot/Layout`, `DocItem/Layout` | Responsive docs shell: sidebar, article, table of contents |
+| `src/theme/BlogLayout`, `DocBreadcrumbs`, `PaginatorNavLink` | Blog shell, breadcrumbs and pager |
+| `src/components/DocNav`, `DocShell` | Cross-instance documentation sidebar and layout |
+| `src/components/QuickstartPanel` | Homepage Docker quickstart tabs |
+| `src/components/Roadmap` | Roadmap summary and status rows, driven by `docs/roadmap.mdx` |
+| `src/config/navigation.ts` | Header, footer and blog navigation manifest |
+| `src/pages/client/api/index.tsx` | Placeholder route replaced by the generated C++ API |
+| `tools/doxygen/` | Doxygen configuration, theme and API landing page |
+
+Documentation pages need no changes to inherit the design: the docs shell and
+article typography apply to every Markdown/MDX page and to every documentation
+instance. The Doxygen reference reuses the same palette and injects the same
+header and footer markup (`tools/doxygen/header.html`).
+
 ## Deploy to GitHub Pages
 
 The site is configured for the project Pages URL:
